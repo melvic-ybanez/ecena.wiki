@@ -1,6 +1,4 @@
-## DSL
-
-Note: Unless otherwise stated, the properties discussed in the following tables are assumed to be optional.
+**Note**: Unless otherwise stated, the properties discussed in the following tables are assumed to be optional.
 
 ### Types
 
