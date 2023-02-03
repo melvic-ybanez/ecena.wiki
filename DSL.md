@@ -10,45 +10,69 @@
 | `tuple<A, B, C, ...>`| A tuple of the types `A`, `B`, `C`, and so on | `["translate", [1, 1, 1]]` |
 | `point` | Represents a point in 3D space, with its `x`, `y`, and `z` coordinates. It's equivalent to `array<real, 3>` | `[0.2, 1, 0]` |
 | `vector` | Represents a vector in 3D space, with its `x`, `y`, and `z` coordinates. It's equivalent to `array<real, 3>` | `[0.2, 1, 0]` |
+| `transformation` | It can be any of the following transformation matrix: `scale`, `translate`, `rotate_x`, `rotate_y`, `rotate_z`, `shear`. They follow the general form of `[ <name-of-transformation>, value]`. `scale` and `translate` each has the value of type `array<point, 3>`. The rotation matrices each has a value of type `real`, representing the radian. `shear` has the value of type `array<real, 6>` | `["scale", [0.1, 0.2, 1]]`, `["rotate_x", 0.78539816339  /* PI / 4 */]`
 
 The rest of the primitive types (e.g. `string`, `boolean`, etc) are no different from the ones you might already be familiar with in other languages.
 
 ### Camera
 
-| Property | Type | Description | Examples |
-| -------- | ---- | ----------- | ------- |
-| `h_size` | `real` | Width of the image | `1000` |
-| `v_size` | `real` | Height of the image | `563` |
-| `field_of_view` | real | The angle indicating the parts visible to the camera | `0.78539816339  /* PI / 4 */` |
-| `transform` | `tuple<point, point, vector>` | The camera transformations `from`, `to` and `up` respectively | `[[0, 1.5, -5], [0, 1, 0], [0, 1, 0]]` |
-| `anti-aliasing` | `boolean` | Whether or not to use anti-aliasing | `true` |
-| `background` | `color` or `pair<color, color>` | The background color of the scene. If a pair is provided, a linear interpolation is applied to the two colors. | `[1, 1, 1]`, `"white"` |
+| Property | Type | Description |
+| -------- | ---- | ----------- |
+| `h_size` | `real` | Width of the image |
+| `v_size` | `real` | Height of the image |
+| `field_of_view` | `real` | The angle indicating the parts visible to the camera | 
+| `transform` | `tuple<point, point, vector>` | The camera transformations `from`, `to` and `up` respectively | 
+| `anti-aliasing` | `boolean` | Whether or not to use anti-aliasing | 
+| `background` | `color` or `pair<color, color>` | The background color of the scene. If a pair is provided, a linear interpolation is applied to the two colors. | 
 
 ### World
 
 | Property | Type | Description |
 | -------- | ---- | ----------- |
-| `light` | `point_light` | The source of light |
-| `objects` | `array<shape>` | The objects/shapes in the 3D world | 
+| `light` | [point_light](#point_light) | The source of light |
+| `objects` | array<[shape](#shape)> | The objects/shapes in the 3D world | 
 
 ### Point Light
 
 | Property | Type | Description |
 | -------- | ---- | ----------- |
-| `position` | point | The position of the point light |
-| `intensity`| color | The color of the light source |
+| `position` | `point` | The position of the point light |
+| `intensity`| `color` | The color of the light source |
 
 ### Shape
 
 | Property | Type | Description |
 | -------- | ---- | ----------- |
-| `type`
-
-| Property | Type | Description |
-| -------- | ---- | ----------- |
-| `type` | string | The type of the shape (see [supported shapes](#supported_shapes)). |
+| `type` | `string` | The type of the shape (see [supported shapes](#supported_shapes)). |
+| `material` | [material](#material) | The type of the shape |
+| `transform` | `array<transformation>` | The transformation applied to the shape |
 
 ### Supported Shapes
 
-Ecena supports the following shapes: Sphere, Plane, Cube, Cylinder, Cone, Group, and Triangle. The type value is the same as the shape name,
+Ecena supports the following shapes: **Sphere**, **Plane**, **Cube**, **Cylinder**, **Cone**, **Group**, and **Triangle**. The type value is the same as the shape name,
 but in lowercase (e.g. `"sphere"` for Sphere, `"triangle"` for Triangle, etc.).
+
+#### Shapes with Additional Properties
+
+**Cylinder-like**
+
+This applies to both Cone and Cylinder:
+
+| Property | Type | Description |
+| -------- | ---- | ----------- |
+| `minimum` or `min` | real | The lower value at which the cylinder-like shape is truncated | 
+| `maximum` or `max` | real | The upper value at which the cylinder-like shape is truncated |
+| `closed` | boolean | Whether or not the cylinder-like shape is closed at both ends |
+
+**Group**
+
+| Property | Type | Description |
+| -------- | ---- | ----------- |
+| `children` | array<[shape](#shape)> | The shapes contained |
+| `threshold` | `real` | The minimum number of children the group can have to invoke [BVH](https://en.wikipedia.org/wiki/Bounding_volume_hierarchy) | 
+
+**Triangle**
+
+| Property | Type | Description |
+| -------- | ---- | ----------- |
+| `points` | `array<point, 3>` | The points of the triangle | 
