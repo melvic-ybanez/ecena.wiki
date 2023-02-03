@@ -1,4 +1,4 @@
-**Note**: Unless otherwise stated, the properties discussed in the following tables are assumed to be optional.
+**Note**: Unless stated otherwise, the properties discussed in the following tables are assumed to be optional.
 
 ### Primitive Types 
 
@@ -76,3 +76,7 @@ This applies to both Cone and Cylinder:
 | Property | Type | Description |
 | -------- | ---- | ----------- |
 | `points` | `array<point, 3>` | The points of the triangle | 
+
+### Material
+
+TODO: Add docs for material here
