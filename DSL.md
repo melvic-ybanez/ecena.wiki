@@ -4,7 +4,7 @@
 
 | Name | Description | Examples |
 | ---- | ----------- | ------- |
-| `real` | A _real_ number (internally, it's an alias to the `double`) | `100`, `12.3` |
+| `real` | A _real_ number (internally, it's an alias to `double`) | `100`, `12.3` |
 | `array<T, n>` | An array of any type `T` of an optional size `n`. If `n` is not provided, the array has an unknown size  | `[10, 20, 30]` |
 | `color` | The color type. It can either be a name of a predefined color, or an array of `real`s, indicating the respective RGB values | `[0.3, 0.2, 0.4]`, `"white"` |
 | `tuple<A, B, C, ...>`| A tuple of the types `A`, `B`, `C`, and so on | `["translate", [1, 1, 1]]` |
@@ -16,14 +16,14 @@ The rest of the primitive types (e.g. `string`, `boolean`, etc) are no different
 
 ### Camera
 
-| Property | Type | Description |
-| -------- | ---- | ----------- |
-| `h_size` | `real` | Width of the image |
-| `v_size` | `real` | Height of the image |
-| `field_of_view` | `real` | The angle indicating the parts visible to the camera | 
-| `transform` | `tuple<point, point, vector>` | The camera transformations `from`, `to` and `up` respectively | 
-| `anti-aliasing` | `boolean` | Whether or not to use anti-aliasing | 
-| `background` | `color` or `pair<color, color>` | The background color of the scene. If a pair is provided, a linear interpolation is applied to the two colors. | 
+| Property | Type | Description | Default |
+| -------- | ---- | ----------- | ------- |
+| `h_size` | `real` | Width of the image | `0` |
+| `v_size` | `real` | Height of the image | `0` |
+| `field_of_view` | `real` | The angle indicating the parts visible to the camera | `0` |
+| `transform` | `tuple<point, point, vector>` | The camera transformations `from`, `to` and `up` respectively | _identity matrix_ |
+| `anti-aliasing` | `boolean` | Whether or not to use anti-aliasing | `false` |
+| `background` | `color` or `pair<color, color>` | The background color of the scene. If a pair is provided, a linear interpolation is applied to the two colors. | `black` |
 
 ### World
 
