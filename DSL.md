@@ -75,8 +75,22 @@ This applies to both Cone and Cylinder:
 
 | Property | Type | Description |
 | -------- | ---- | ----------- |
-| `points` | `array<point, 3>` | The points of the triangle | 
+| `points` **[required]** | `array<point, 3>` | The points of the triangle | 
 
 ### Material
 
-TODO: Add docs for material here
+| Property | Type | Description | Default |
+| -------- | ---- | ----------- | ------- |
+| `color` | `color` | The color of the material. If no pattern is provided, the color of the surface at any given point will be based on this parameter | `"white"` |
+| `specular` | `real` | The reflection of the light source | `0.9` |
+| `diffuse` | `real` | The reflection of light from a surface, depending on the angle between the light source and the surface normal | `0.9` |
+| `ambient` | `real` | The light reflected from other objects in the scene | `0.1` |
+| `pattern` | [pattern](#pattern) | The rules that decide how to color an object at a given point | `null` |
+| `reflectivity` or `reflective` | `real` |How reflective the surface is. It goes from 0 to 1 inclusive, with 1 indicating a mirror-like surface. | `0` |
+| `shininess` | `real` | Controls how small the _specular highlight_ will be. The higher the shininess, the smaller the highlight | `200` |
+| `transparency` | `real` | Determines how transparent the material is | `0` |
+| `refractive_index`| `real` | Controls the refraction, or how much the light will bend when it enters or exits the material | `1.0` |
+
+### Pattern
+
+TODO: Document patterns
