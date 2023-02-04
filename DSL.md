@@ -68,7 +68,7 @@ This applies to both Cone and Cylinder:
 
 | Property | Type | Description | Default |
 | -------- | ---- | ----------- | ------- |
-| `children` | array<[shape](#shape)> | The shapes contained | `array<shape>()` |
+| `children` | array<[shape](#shape)> | The shapes contained in this group | `array<shape>()` |
 | `threshold` | `real` | The minimum number of children the group can have to invoke [BVH](https://en.wikipedia.org/wiki/Bounding_volume_hierarchy). If this value is not provided, the engine won't apply _BVH_ | `null` |
 
 **Triangle**
