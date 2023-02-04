@@ -23,33 +23,33 @@ The rest of the primitive types (e.g. `string`, `boolean`, etc) are no different
 | `field_of_view` | `real` | The angle indicating the parts visible to the camera | `0` |
 | `transform` | `tuple<point, point, vector>` | The camera transformations `from`, `to` and `up` respectively | _identity matrix_ |
 | `anti-aliasing` | `boolean` | Whether or not to use anti-aliasing | `false` |
-| `background` | `color` or `pair<color, color>` | The background color of the scene. If a pair is provided, a linear interpolation is applied to the two colors. | `black` |
+| `background` | `color` or `pair<color, color>` | The background color of the scene. If a pair is provided, a linear interpolation is applied to the two colors. | `"black"` |
 
 ### World
 
-| Property | Type | Description |
-| -------- | ---- | ----------- |
-| `light` | [point_light](#point_light) | The source of light |
-| `objects` | array<[shape](#shape)> | The objects/shapes in the 3D world | 
+| Property | Type | Description | Default |
+| -------- | ---- | ----------- | ------- |
+| `light` | [point_light](#point_light) | The source of light | `null` |
+| `objects` | array<[shape](#shape)> | The objects/shapes in the 3D world | `array<shape>() /* empty array of shapes */`|
 
 ### Point Light
 
-| Property | Type | Description |
-| -------- | ---- | ----------- |
-| `position` | `point` | The position of the point light |
-| `intensity`| `color` | The color of the light source |
+| Property | Type | Description | Default |
+| -------- | ---- | ----------- | ------- |
+| `position` | `point` | The position of the point light | `[0, 0, 0]` |
+| `intensity`| `color` | The color of the light source | `[0, 0, 0] /* or "black" */` |
 
 ### Shape
 
-| Property | Type | Description |
-| -------- | ---- | ----------- |
-| `type` | `string` | The type of the shape (see [supported shapes](#supported_shapes)). |
-| `material` | [material](#material) | The type of the shape |
-| `transform` | `array<transformation>` | The transformation applied to the shape |
+| Property | Type | Description | Default |
+| -------- | ---- | ----------- | ------- |
+| `type` | `string` | The type of the shape (see [supported shapes](#supported_shapes)). | `"shape"` |
+| `material` | [material](#material) | The type of the shape | `null` |
+| `transform` | `array<transformation>` | The transformation applied to the shape | _identity matrix_ |
 
 ### Supported Shapes
 
-Ecena supports the following shapes: **Sphere**, **Plane**, **Cube**, **Cylinder**, **Cone**, **Group**, and **Triangle**. The type value is the same as the shape name,
+Ecena supports the following shapes: **Sphere**, **Plane**, **Cube**, **Cylinder**, **Cone**, **Group**, and **Triangle**, and the base type **Shape** itself. The type value is the same as the shape name,
 but in lowercase (e.g. `"sphere"` for Sphere, `"triangle"` for Triangle, etc.).
 
 #### Shapes with Additional Properties
@@ -58,18 +58,18 @@ but in lowercase (e.g. `"sphere"` for Sphere, `"triangle"` for Triangle, etc.).
 
 This applies to both Cone and Cylinder:
 
-| Property | Type | Description |
-| -------- | ---- | ----------- |
-| `minimum` or `min` | real | The lower value at which the cylinder-like shape is truncated | 
-| `maximum` or `max` | real | The upper value at which the cylinder-like shape is truncated |
-| `closed` | boolean | Whether or not the cylinder-like shape is closed at both ends |
+| Property | Type | Description | Default |
+| -------- | ---- | ----------- | ------- |
+| `minimum` or `min` | real | The lower value at which the cylinder-like shape is truncated | _-infinity_ |
+| `maximum` or `max` | real | The upper value at which the cylinder-like shape is truncated | _infinity_ |
+| `closed` | boolean | Whether or not the cylinder-like shape is closed at both ends | `false` |
 
 **Group**
 
-| Property | Type | Description |
-| -------- | ---- | ----------- |
-| `children` | array<[shape](#shape)> | The shapes contained |
-| `threshold` | `real` | The minimum number of children the group can have to invoke [BVH](https://en.wikipedia.org/wiki/Bounding_volume_hierarchy) | 
+| Property | Type | Description | Default |
+| -------- | ---- | ----------- | ------- |
+| `children` | array<[shape](#shape)> | The shapes contained | `array<shape>()` |
+| `threshold` | `real` | The minimum number of children the group can have to invoke [BVH](https://en.wikipedia.org/wiki/Bounding_volume_hierarchy). If this value is not provided, the engine won't apply _BVH_ | `null` |
 
 **Triangle**
 
