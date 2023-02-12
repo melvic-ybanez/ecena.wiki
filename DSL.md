@@ -49,7 +49,7 @@ The rest of the primitive types (e.g. `string`, `boolean`, etc) are no different
 
 ### Supported Shapes
 
-Ecena supports the following shapes: **Sphere**, **Plane**, **Cube**, **Cylinder**, **Cone**, **Group**, and **Triangle**, and the base type **Shape** itself. The type value is the same as the shape name,
+Ecena supports the following shapes: **Sphere**, **Plane**, **Cube**, **Cylinder**, **Cone**, **Group**, **OBJ** and **Triangle**, and the base type **Shape** itself. The type value is the same as the shape name,
 but in lowercase (e.g. `"sphere"` for Sphere, `"triangle"` for Triangle, etc.).
 
 #### Shapes with Additional Properties
@@ -70,6 +70,15 @@ This applies to both Cone and Cylinder:
 | -------- | ---- | ----------- | ------- |
 | `children` | array<[shape](#shape)> | The shapes contained in this group | `array<shape>()` |
 | `threshold` | `real` | The minimum number of children the group can have to invoke [BVH](https://en.wikipedia.org/wiki/Bounding_volume_hierarchy). If this value is not provided, the engine won't apply _BVH_ | `null` |
+
+**OBJ**
+
+| Property | Type | Description | 
+| -------- | ---- | ----------- |
+| `path` _[required, unless `source` is provided]_ | `string` | The path to the OBJ model |
+| `source` _[required, unless `path` is provided]_| `string` | The OBJ data to render. Use this if you don't want to export from a path |
+
+**Note**: The rest of the fields are similar to that of Group's. After all, OBJ models internally get converted to groups.
 
 **Triangle**
 
